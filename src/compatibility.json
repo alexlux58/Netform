@@ -1,0 +1,192 @@
+{
+  "revision": "2026.12.27.1",
+  "reviewed": "2026-12-27",
+  "nextReview": "2027-01-03",
+  "rules": [
+    {
+      "id": "MX-MIN",
+      "models": ["mx85"],
+      "check": "min",
+      "value": "16.8",
+      "title": "MX85 firmware too old",
+      "advice": "Check the hardware floor before scheduling the upgrade.",
+      "source": "mxOS",
+      "reviewed": "2026-12-27",
+      "evidence": "vendor"
+    },
+    {
+      "id": "MX-MIN95",
+      "models": ["mx95", "mx105"],
+      "check": "min",
+      "value": "16.9",
+      "title": "MX95 / MX105 firmware too old",
+      "advice": "The minimum runnable train for these appliances is MX 16.9.",
+      "source": "mxOS",
+      "reviewed": "2026-12-27",
+      "evidence": "vendor"
+    },
+    {
+      "id": "MX-LEGACY",
+      "models": ["mx64"],
+      "check": "below",
+      "value": "18.2",
+      "title": "MX64 firmware ceiling",
+      "advice": "The appliance is limited to MX 18.1. Verify the actual running build in Dashboard.",
+      "source": "mxOS",
+      "reviewed": "2026-12-27",
+      "evidence": "vendor"
+    },
+    {
+      "id": "MX-DYN",
+      "models": ["mx85", "mx64", "mx95", "mx105"],
+      "check": "dynamic",
+      "value": "19.1.4",
+      "title": "Dynamic route-based IPsec",
+      "advice": "Requires IKEv2, compatible routing and health checks.",
+      "source": "mxVPN",
+      "reviewed": "2026-12-27",
+      "evidence": "vendor"
+    },
+    {
+      "id": "MX-STATIC",
+      "models": ["mx85", "mx64", "mx95", "mx105"],
+      "check": "static",
+      "value": "26.2",
+      "title": "Static route-based IPsec",
+      "advice": "Confirm the selected mode and IKEv2 support on both sides.",
+      "source": "mxVPN",
+      "reviewed": "2026-12-27",
+      "evidence": "vendor"
+    },
+    {
+      "id": "MX-POLICY",
+      "models": ["mx85", "mx64", "mx95", "mx105"],
+      "check": "policy",
+      "value": "26.2",
+      "title": "IKEv2 policy negotiation",
+      "advice": "Verify explicit peer requests, selectors and route health.",
+      "source": "mxVPN",
+      "reviewed": "2026-12-27",
+      "evidence": "vendor"
+    },
+    {
+      "id": "CP-82",
+      "models": ["quantum"],
+      "check": "hop",
+      "value": "R80.30>R82",
+      "title": "Intermediate release required",
+      "advice": "Use Check Point’s two-step path. Check management compatibility first.",
+      "source": "cpOS",
+      "reviewed": "2026-12-27",
+      "evidence": "vendor"
+    },
+    {
+      "id": "PAN-121",
+      "models": ["pa"],
+      "check": "hop",
+      "value": "10.1>12.1 10.2>12.1",
+      "title": "PAN-OS jump too large",
+      "advice": "Use the documented intermediate path. Check the maintenance builds and manager first.",
+      "source": "paOS",
+      "reviewed": "2026-12-27",
+      "evidence": "vendor"
+    },
+    {
+      "id": "JUN-TS",
+      "models": ["srx"],
+      "check": "terms",
+      "value": "21.1",
+      "title": "Junos selector terms",
+      "advice": "Review multiple terms per selector and the IKE process for this release.",
+      "source": "junVPN",
+      "reviewed": "2026-12-27",
+      "evidence": "vendor"
+    },
+    {
+      "id": "MR-FLOOR",
+      "models": ["mr"],
+      "check": "min",
+      "value": "26.7",
+      "title": "MR46 firmware floor",
+      "advice": "Confirm the running MR version on the actual AP.",
+      "source": "mxOS",
+      "reviewed": "2026-12-27",
+      "evidence": "vendor"
+    },
+    {
+      "id": "MS-FLOOR",
+      "models": ["ms"],
+      "check": "min",
+      "value": "9.36",
+      "title": "MS120 firmware floor",
+      "advice": "Verify the minimum release before rolling back.",
+      "source": "mxOS",
+      "reviewed": "2026-12-27",
+      "evidence": "vendor"
+    },
+    {
+      "id": "OM-12",
+      "models": ["om1204", "om1208", "om1204l", "om1208l"],
+      "check": "guide",
+      "value": "",
+      "title": "OM1200 firmware",
+      "advice": "Check OM12xx release notes, preserve a local console path and verify the SIM and serial profiles after reboot.",
+      "source": "om12fw",
+      "reviewed": "2026-12-27",
+      "evidence": "guidance"
+    },
+    {
+      "id": "OM-22",
+      "models": ["om2216", "om2232", "om2248"],
+      "check": "guide",
+      "value": "",
+      "title": "OM2200 firmware",
+      "advice": "Check the exact OM22xx image, controller compatibility and console access before upgrading the second unit.",
+      "source": "om22fw",
+      "reviewed": "2026-12-27",
+      "evidence": "guidance"
+    },
+    {
+      "id": "CM-81",
+      "models": ["cm8116", "cm8132", "cm8148"],
+      "check": "guide",
+      "value": "",
+      "title": "CM8100 firmware",
+      "advice": "Confirm the CM81xx image and controller version. Preserve a separate recovery route during the upgrade.",
+      "source": "cmfw",
+      "reviewed": "2026-12-27",
+      "evidence": "guidance"
+    },
+    {
+      "id": "FG-HOPS",
+      "models": ["forti"],
+      "check": "guide",
+      "value": "",
+      "title": "FortiOS build sequence",
+      "advice": "Use the exact patch releases and model in the Fortinet upgrade planner. Verify every intermediate hop.",
+      "source": "fortOS",
+      "reviewed": "2026-12-27",
+      "evidence": "guidance"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Printer outside the negotiated range",
+      "template": "office",
+      "steps": "Trace the uniFLOW server to the printer, then select Return. The branch /27 excludes .50. In this example, adding 10.20.0.50/32 to the local selector clears the address exclusion. The mode warning remains.",
+      "source": "mxVPN"
+    },
+    {
+      "name": "Replace a cellular console server",
+      "template": "pop",
+      "steps": "Select the Opengear OM1208-L, then Compare & swap → CM8116. Check the missing cellular path and compare the console endpoints in Failure drill. An external modem needs a dedicated management link.",
+      "source": "cm81"
+    },
+    {
+      "name": "Find a missing VLAN",
+      "template": "floor",
+      "steps": "Trace VLAN 20 from AP East to the MX85. The closet-to-gateway cable omits VLAN 20 at one end. In this example, setting both lists to 1,20 clears the omission in both directions.",
+      "source": "vlan"
+    }
+  ]
+}

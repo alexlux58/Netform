@@ -1,0 +1,93 @@
+Branch uplinks
+Netform design review
+Compatibility rules 2026.12.27.1 · reviewed 2026-12-27 · review due 2027-01-03
+
+4 devices, 4 links, 0 sites. Offline planning checks only.
+
+SITES
+
+DEVICES
+core-west  |  Arista  |  7050SX3-48YC8  |  10.255.0.1  |  EOS 4.32
+edge-north  |  Juniper  |  MX204  |  10.255.0.2  |  Junos 23.4
+access-east  |  Cisco  |  C9200L-24P-4X  |  10.20.10.2  |  IOS XE 17.12
+access-south  |  Cisco Meraki  |  MS120-24P  |  10.20.10.3  |  MS 16.9
+
+PLANNING DETAILS
+
+CONFIGURATION SNAPSHOTS
+Interface records preserve imported facts. Current link settings appear below. Check actual forwarding and return paths independently.
+core-west · Input 1 · Arista EOS · 7050SX3-48YC8 · 4.32.2F · AS 64512
+  Loopback0 · line 3 · 10.255.0.1/32 · routed
+  Ethernet1 · line 6 · 10.1.0.0/31 · routed · MTU 9000
+  Ethernet3 · line 12 · trunk · VLAN 10 · allowed 10,20,30
+  BGP 10.1.0.1 · remote AS 64513 · line 19
+edge-north · Input 2 · Junos · MX204 · 23.4R1.9 · AS 64512
+  lo0.0 · line 5 · 10.255.0.2/32 · routed
+  xe-0/1/0 · line 6 · 10.1.0.1/31 · routed · MTU 1500
+  BGP 10.1.0.0 · remote AS 64512 · line 10
+access-east · Input 3 · Cisco IOS XE · c9200l-24p-4x · 17.12
+  Vlan10 · line 4 · 10.20.10.2/24 · routed
+  TenGigabitEthernet1/1/1 · line 7 · trunk · VLAN 99 · allowed 10,30
+  GigabitEthernet1/0/12 · line 13 · trunk · VLAN 10 · allowed 10,20
+access-south · Input 4 · Meraki JSON · MS120-24P · 16.9
+  1 · trunk · VLAN 10 · allowed 10,20
+
+LINKS
+core-west ↔ access-east · Unspecified link
+  LLDP neighbor · Both sides · Input 1 · line 23 ↔ Input 3 · line 20
+  A · Ethernet3 · trunk · native 10 · allowed 10,20,30 · MACsec Unknown · verified no
+  B · TenGigabitEthernet1/1/1 · trunk · native 99 · allowed 10,30 · MACsec Unknown · verified no
+access-east ↔ access-south · Unspecified link
+  LLDP neighbor · One side · Input 3 · line 13 ↔ Input 4
+  A · GigabitEthernet1/0/12 · trunk · native 10 · allowed 10,20 · MACsec Unknown · verified no
+  B · 1 · trunk · native 10 · allowed 10,20 · MACsec Unknown · verified no
+core-west ↔ edge-north · Unspecified link
+  Reciprocal descriptions · Both sides · Input 1 · line 7 ↔ Input 2 · line 6
+  A · Ethernet1 · routed · 10.1.0.0/31 · MTU 9000 · MACsec Unknown · verified no
+  B · xe-0/1/0 · routed · 10.1.0.1/31 · MTU 1500 · MACsec Unknown · verified no
+core-west ↔ edge-north · iBGP
+  Configured BGP peer · Both sides · Input 1 · line 19 ↔ Input 2 · line 10
+  Planned peer AS · A expects 64513 · B expects 64512
+  iBGP · ordinary peers
+
+REVIEW
+[ERROR] Native VLAN mismatch
+core-west ↔ access-east · Untagged frames map to VLAN 10 and 99.
+Match untagged intent at both ends. Verify ingress classification, MAC learning and the return path.
+Cisco · Layer 2 interfaces — https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/7-x/interfaces/configuration/guide/b_Cisco_Nexus_9000_Series_NX-OS_Interfaces_Configuration_Guide_7x/configuring_layer_2_interfaces.pdf
+
+[ERROR] BGP remote AS mismatch
+core-west ↔ edge-north · core-west expects AS 64513 and edge-north reports AS 64512. edge-north expects AS 64512 and core-west reports AS 64512.
+Compare the peer addresses and effective local AS on each side. Check any local-AS override before changing a neighbor. Verify Established state and accepted routes in each direction.
+RFC 7454 · BGP operations — https://www.rfc-editor.org/rfc/rfc7454.html
+
+[WARNING] Asymmetric allowed VLANs
+core-west ↔ access-east · access-east omits 20.
+Compare required VLANs with each allow list. Permit only intended service VLANs on the full path.
+
+[WARNING] Single path between branches
+core-west ↔ access-east · Removing this link separates two parts of the imported topology.
+Exclude this cable in Trace path and test a request and reply between opposite sides. Check for missing links in the import before designing a second path on independent infrastructure.
+
+[WARNING] Cable details unknown
+core-west ↔ access-east · LLDP neighbor. No medium or length supplied.
+Confirm the ports with current neighbor data and patch records. Enter the cable, speed and measured channel length for reach and power checks.
+
+[WARNING] Cable details unknown
+access-east ↔ access-south · LLDP neighbor. No medium or length supplied.
+Confirm the ports with current neighbor data and patch records. Enter the cable, speed and measured channel length for reach and power checks.
+
+[WARNING] MTU differs
+core-west ↔ edge-north · 9000 and 1500 bytes configured.
+Confirm whether each value applies to an IP packet or a full frame. Check encapsulation overhead and verify large packets in both directions.
+
+[WARNING] Cable details unknown
+core-west ↔ edge-north · Reciprocal descriptions. No medium or length supplied.
+Confirm the ports with current neighbor data and patch records. Enter the cable, speed and measured channel length for reach and power checks.
+
+[PASS] Trunk lists agree
+access-east ↔ access-south · Both sides list the same VLANs and native ID.
+
+Verify release notes, exact ports, traffic selectors, policy, translations, return routes and actual application traffic independently. No live packet tests were run.
+
+INPUT NOTES

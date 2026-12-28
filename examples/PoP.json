@@ -1,0 +1,264 @@
+{
+  "format": "netform-1",
+  "name": "ISP PoP",
+  "nodes": [
+    {
+      "id": "isp1",
+      "x": 106,
+      "y": 106,
+      "plan": {},
+      "type": "transit",
+      "name": "Transit A",
+      "ip": "",
+      "version": "",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "sim",
+      "x": 392,
+      "y": 106,
+      "plan": {},
+      "type": "sim",
+      "name": "LTE carrier",
+      "ip": "",
+      "version": "",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "isp2",
+      "x": 678,
+      "y": 106,
+      "plan": {},
+      "type": "transit",
+      "name": "Transit B",
+      "ip": "",
+      "version": "",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "pe1",
+      "x": 106,
+      "y": 280,
+      "plan": {
+        "role": "edge",
+        "power": "Feed A",
+        "critical": true
+      },
+      "type": "mx204",
+      "name": "MX204 West",
+      "ip": "10.70.0.1",
+      "version": "23.4",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "og",
+      "x": 392,
+      "y": 280,
+      "plan": {
+        "power": "UPS"
+      },
+      "type": "om1208l",
+      "name": "Opengear OM1208-L",
+      "ip": "10.70.0.8",
+      "version": "25.11.3",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "pe2",
+      "x": 678,
+      "y": 280,
+      "plan": {
+        "role": "edge",
+        "power": "Feed B",
+        "critical": true
+      },
+      "type": "mx204",
+      "name": "MX204 East",
+      "ip": "10.70.0.2",
+      "version": "23.4",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "sw1",
+      "x": 106,
+      "y": 462,
+      "plan": {
+        "kind": "vrrp",
+        "ha": "Gateway",
+        "vlan": "120",
+        "vip": "10.70.0.254",
+        "vrid": "12",
+        "role": "core",
+        "tracking": true,
+        "power": "Feed A",
+        "priority": "120"
+      },
+      "type": "arista",
+      "name": "Arista West",
+      "ip": "10.70.0.3",
+      "version": "4.32",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "sw2",
+      "x": 678,
+      "y": 462,
+      "plan": {
+        "kind": "vrrp",
+        "ha": "Gateway",
+        "vlan": "120",
+        "vip": "10.70.0.254",
+        "vrid": "12",
+        "role": "core",
+        "tracking": true,
+        "power": "Feed A",
+        "priority": "100"
+      },
+      "type": "arista",
+      "name": "Arista East",
+      "ip": "10.70.0.4",
+      "version": "4.32",
+      "target": "",
+      "external": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "isp1-pe1",
+      "plan": {
+        "bgp": "external",
+        "carrier": "Transit 1",
+        "policy": true,
+        "limit": true
+      },
+      "a": "isp1",
+      "b": "pe1",
+      "key": "lr4",
+      "length": 800,
+      "rate": 100
+    },
+    {
+      "id": "pe1-sw1",
+      "plan": {
+        "bgp": "peer"
+      },
+      "a": "pe1",
+      "b": "sw1",
+      "key": "om4",
+      "length": 15,
+      "rate": 10
+    },
+    {
+      "id": "og-pe1",
+      "plan": {
+        "serial": "1"
+      },
+      "a": "og",
+      "b": "pe1",
+      "key": "serial",
+      "length": 5,
+      "rate": 0
+    },
+    {
+      "id": "isp2-pe2",
+      "plan": {
+        "bgp": "external",
+        "carrier": "Transit 2",
+        "policy": true,
+        "limit": true
+      },
+      "a": "isp2",
+      "b": "pe2",
+      "key": "lr4",
+      "length": 800,
+      "rate": 100
+    },
+    {
+      "id": "pe2-sw2",
+      "plan": {
+        "bgp": "peer"
+      },
+      "a": "pe2",
+      "b": "sw2",
+      "key": "om4",
+      "length": 15,
+      "rate": 10
+    },
+    {
+      "id": "og-pe2",
+      "plan": {
+        "serial": "2"
+      },
+      "a": "og",
+      "b": "pe2",
+      "key": "serial",
+      "length": 5,
+      "rate": 0
+    },
+    {
+      "id": "og-sim",
+      "plan": {
+        "carrier": "Mobile A",
+        "protected": true,
+        "tested": true
+      },
+      "a": "og",
+      "b": "sim",
+      "key": "cell",
+      "length": 5,
+      "rate": 0
+    },
+    {
+      "id": "sw1-sw2",
+      "plan": {
+        "bgp": "peer"
+      },
+      "ports": [
+        {
+          "mode": "trunk",
+          "allowed": "1,120",
+          "mac": "GCM-AES-128",
+          "verified": false,
+          "name": "Ethernet1"
+        },
+        {
+          "mode": "trunk",
+          "allowed": "1,120",
+          "mac": "GCM-AES-128",
+          "verified": false,
+          "name": "Ethernet1"
+        }
+      ],
+      "a": "sw1",
+      "b": "sw2",
+      "key": "om4",
+      "length": 30,
+      "rate": 10
+    }
+  ],
+  "sites": [
+    {
+      "id": "pop1",
+      "x": 0,
+      "y": 0,
+      "plan": {
+        "kind": "pop",
+        "asn": "64512",
+        "fabric": "ibgp"
+      },
+      "name": "Metro PoP",
+      "cidr": "10.70.0.0/24",
+      "color": 0,
+      "w": 784,
+      "h": 560
+    }
+  ],
+  "notes": []
+}

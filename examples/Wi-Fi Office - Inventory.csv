@@ -1,0 +1,6 @@
+"Category","Vendor","Model or medium","SKU or optic","Qty","Total length (m)","OS or link speed","Runs (m)"
+"Firewalls","Cisco Meraki","MX85","","1","","MX 19.1.4",""
+"Switches","Cisco","Catalyst 9200L","C9200L-24P-4X","1","","IOS XE 17.12",""
+"Access points","Ubiquiti","UniFi U7 Pro Max","","1","","UniFi 7.1",""
+"Access points","Cisco Meraki","CW9166","","1","","MR 31",""
+"Copper","","Cat 6","RJ45","3","44","1 Gbps","6 + 14 + 24"

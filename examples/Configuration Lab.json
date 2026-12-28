@@ -1,0 +1,190 @@
+{
+  "format": "netform-1",
+  "name": "Configuration Lab",
+  "nodes": [
+    {
+      "id": "router",
+      "x": 130,
+      "y": 120,
+      "plan": {
+        "routingAs": "64512"
+      },
+      "type": "ccr",
+      "name": "edge-west",
+      "ip": "192.0.2.0",
+      "version": "7.18",
+      "target": "7.20",
+      "external": false
+    },
+    {
+      "id": "pe",
+      "x": 415,
+      "y": 120,
+      "plan": {
+        "routingAs": "64512"
+      },
+      "type": "mx204",
+      "name": "edge-east",
+      "ip": "192.0.2.1",
+      "version": "23.4",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "core",
+      "x": 700,
+      "y": 120,
+      "plan": {
+        "routingAs": "64512"
+      },
+      "type": "arista",
+      "name": "core-01",
+      "ip": "192.0.2.3",
+      "version": "4.32",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "console",
+      "x": 130,
+      "y": 360,
+      "type": "om1208l",
+      "name": "console-01",
+      "ip": "",
+      "version": "25.11.3",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "access",
+      "x": 415,
+      "y": 360,
+      "type": "ms",
+      "name": "access-02",
+      "ip": "",
+      "version": "16.9",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "dist",
+      "x": 700,
+      "y": 360,
+      "plan": {
+        "sviVlan": "10",
+        "sviAddress": "10.20.10.2/24"
+      },
+      "type": "cat",
+      "name": "access-01",
+      "ip": "10.20.10.2",
+      "version": "17.12",
+      "target": "",
+      "external": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "router-pe",
+      "plan": {
+        "bgp": "peer"
+      },
+      "ports": [
+        {
+          "name": "sfp-sfpplus1",
+          "mode": "routed",
+          "address": "192.0.2.0/31"
+        },
+        {
+          "name": "xe-0/1/0",
+          "mode": "routed",
+          "address": "192.0.2.1/31"
+        }
+      ],
+      "a": "router",
+      "b": "pe",
+      "key": "om4",
+      "length": 10,
+      "rate": 10
+    },
+    {
+      "id": "pe-core",
+      "plan": {
+        "bgp": "peer"
+      },
+      "ports": [
+        {
+          "name": "xe-0/1/1",
+          "mode": "routed",
+          "address": "192.0.2.2/31"
+        },
+        {
+          "name": "Ethernet1",
+          "mode": "routed",
+          "address": "192.0.2.3/31"
+        }
+      ],
+      "a": "pe",
+      "b": "core",
+      "key": "om4",
+      "length": 10,
+      "rate": 10
+    },
+    {
+      "id": "core-dist",
+      "ports": [
+        {
+          "name": "Ethernet3",
+          "mode": "trunk",
+          "vid": "10",
+          "allowed": "10,20,30"
+        },
+        {
+          "name": "TenGigabitEthernet1/1/1",
+          "mode": "trunk",
+          "vid": "10",
+          "allowed": "10,20,30"
+        }
+      ],
+      "a": "core",
+      "b": "dist",
+      "key": "om4",
+      "length": 10,
+      "rate": 10
+    },
+    {
+      "id": "dist-access",
+      "ports": [
+        {
+          "name": "GigabitEthernet1/0/12",
+          "mode": "trunk",
+          "vid": "10",
+          "allowed": "10,20,30"
+        },
+        {
+          "name": "1",
+          "mode": "trunk",
+          "vid": "10",
+          "allowed": "10,20,30"
+        }
+      ],
+      "a": "dist",
+      "b": "access",
+      "key": "cat6",
+      "length": 10,
+      "rate": 1
+    },
+    {
+      "id": "console-router",
+      "plan": {
+        "serial": "2"
+      },
+      "a": "console",
+      "b": "router",
+      "key": "serial",
+      "length": 0,
+      "rate": 0
+    }
+  ],
+  "sites": [],
+  "notes": []
+}

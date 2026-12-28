@@ -1,0 +1,191 @@
+{
+  "format": "netform-1",
+  "name": "Office & Branch",
+  "nodes": [
+    {
+      "id": "a",
+      "type": "mx85",
+      "x": 163,
+      "y": 111,
+      "name": "Meraki MX85",
+      "ip": "10.10.0.1",
+      "version": "19.1.4",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "b",
+      "type": "quantum",
+      "x": 521,
+      "y": 111,
+      "name": "Check Point 6200",
+      "ip": "10.20.0.1",
+      "version": "R81.20",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "c",
+      "type": "cat",
+      "x": 163,
+      "y": 277,
+      "name": "Catalyst 9200L",
+      "ip": "10.10.0.2",
+      "version": "17.12",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "d",
+      "type": "aruba",
+      "x": 521,
+      "y": 277,
+      "name": "Aruba CX 6100",
+      "ip": "10.20.0.2",
+      "version": "10.13",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "e",
+      "type": "mr",
+      "x": 83,
+      "y": 454,
+      "name": "Meraki MR46",
+      "ip": "10.10.0.10",
+      "version": "30",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "f",
+      "type": "server",
+      "x": 243,
+      "y": 454,
+      "name": "uniFLOW Server",
+      "ip": "10.10.0.20",
+      "version": "",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "g",
+      "type": "printer",
+      "x": 441,
+      "y": 454,
+      "name": "Office Printer",
+      "ip": "10.20.0.50",
+      "version": "",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "h",
+      "type": "workstation",
+      "x": 601,
+      "y": 454,
+      "name": "Workstation",
+      "ip": "10.20.0.60",
+      "version": "",
+      "target": "",
+      "external": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "a-b",
+      "a": "a",
+      "b": "b",
+      "key": "vpn",
+      "length": 0,
+      "rate": 0,
+      "peers": [
+        {
+          "mode": "dynamic",
+          "ike": "IKEv2",
+          "local": "0.0.0.0/0",
+          "remote": "0.0.0.0/0",
+          "route": true
+        },
+        {
+          "mode": "policy",
+          "ike": "IKEv2",
+          "local": "10.20.0.0/27",
+          "remote": "10.10.0.0/24",
+          "route": true
+        }
+      ]
+    },
+    {
+      "id": "a-c",
+      "a": "a",
+      "b": "c",
+      "key": "cat6a",
+      "length": 5,
+      "rate": 1
+    },
+    {
+      "id": "b-d",
+      "a": "b",
+      "b": "d",
+      "key": "cat6a",
+      "length": 8,
+      "rate": 1
+    },
+    {
+      "id": "c-e",
+      "a": "c",
+      "b": "e",
+      "key": "cat6",
+      "length": 118,
+      "rate": 1
+    },
+    {
+      "id": "c-f",
+      "a": "c",
+      "b": "f",
+      "key": "cat6",
+      "length": 12,
+      "rate": 1
+    },
+    {
+      "id": "d-g",
+      "a": "d",
+      "b": "g",
+      "key": "cat6",
+      "length": 35,
+      "rate": 1
+    },
+    {
+      "id": "d-h",
+      "a": "d",
+      "b": "h",
+      "key": "cat6",
+      "length": 22,
+      "rate": 1
+    }
+  ],
+  "sites": [
+    {
+      "id": "left",
+      "x": 0,
+      "y": 0,
+      "name": "Main Office",
+      "cidr": "10.10.0.0/24",
+      "color": 0,
+      "w": 326,
+      "h": 550
+    },
+    {
+      "id": "right",
+      "x": 358,
+      "y": 0,
+      "name": "Branch Office",
+      "cidr": "10.20.0.0/24",
+      "color": 1,
+      "w": 326,
+      "h": 550
+    }
+  ],
+  "notes": []
+}

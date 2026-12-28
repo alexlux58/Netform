@@ -1,0 +1,29 @@
+{
+  "name": "netform-designer",
+  "private": true,
+  "type": "module",
+  "version": "4.0.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:config": "npm run build && node tests/config-browser.mjs",
+    "test:import": "npm run build && node tests/import-browser.mjs",
+    "test:browser": "npm run build && node tests/browser.mjs",
+    "test:server": "node tests/server.mjs",
+    "examples": "npm run build && node tests/shots.mjs",
+    "start": "npm run build && node serve.mjs",
+    "test:planning": "npm run build && node tests/planning-browser.mjs",
+    "catalog:check": "node catalog-check.mjs",
+    "package": "npm test && npm run build && python3 package.py"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "lucide-react": "0.468.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.61.1"
+  }
+}

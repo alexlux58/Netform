@@ -1,0 +1,114 @@
+Office & Branch
+Netform design review
+Compatibility rules 2026.12.27.1 · reviewed 2026-12-27 · review due 2027-01-03
+
+8 devices, 7 links, 2 sites. Offline planning checks only.
+
+SITES
+Main Office  10.10.0.0/24
+Branch Office  10.20.0.0/24
+
+DEVICES
+Meraki MX85  |  Cisco Meraki  |  MX85  |  10.10.0.1  |  MX 19.1.4
+Check Point 6200  |  Check Point  |  Quantum 6200  |  10.20.0.1  |  Gaia R81.20
+Catalyst 9200L  |  Cisco  |  C9200L-24P-4X  |  10.10.0.2  |  IOS XE 17.12
+Aruba CX 6100  |  HPE Aruba  |  JL677A  |  10.20.0.2  |  AOS-CX 10.13
+Meraki MR46  |  Cisco Meraki  |  MR46  |  10.10.0.10  |  MR 30
+uniFLOW Server  |  Generic  |  Server  |  10.10.0.20
+Office Printer  |  Generic  |  Network printer  |  10.20.0.50
+Workstation  |  Generic  |  Workstation  |  10.20.0.60
+
+PLANNING DETAILS
+
+LINKS
+Meraki MX85 ↔ Check Point 6200 · IPsec VPN
+  Route-based · dynamic  |  IKEv2  |  Local 0.0.0.0/0  |  Remote 0.0.0.0/0  |  Route planned
+  Policy-based  |  IKEv2  |  Local 10.20.0.0/27  |  Remote 10.10.0.0/24  |  Route planned
+Meraki MX85 ↔ Catalyst 9200L · Cat 6A · 1 Gbps · 5 m
+Check Point 6200 ↔ Aruba CX 6100 · Cat 6A · 1 Gbps · 8 m
+Catalyst 9200L ↔ Meraki MR46 · Cat 6 · 1 Gbps · 118 m
+Catalyst 9200L ↔ uniFLOW Server · Cat 6 · 1 Gbps · 12 m
+Aruba CX 6100 ↔ Office Printer · Cat 6 · 1 Gbps · 35 m
+Aruba CX 6100 ↔ Workstation · Cat 6 · 1 Gbps · 22 m
+
+PATH CHECK
+Fewest drawn hops. Forwarding, translation and access rules require independent verification.
+
+FORWARD · uniFLOW Server (10.10.0.20) → Office Printer (10.20.0.50)
+1. uniFLOW Server → Catalyst 9200L · Cat 6
+2. Catalyst 9200L → Meraki MX85 · Cat 6A
+3. Meraki MX85 → Check Point 6200 · IPsec VPN
+   Potential blocker · Check Point 6200 local selector 10.20.0.0/27 excludes 10.20.0.50
+   Review · IPsec mode mismatch
+4. Check Point 6200 → Aruba CX 6100 · Cat 6A
+5. Aruba CX 6100 → Office Printer · Cat 6
+
+RETURN · Office Printer (10.20.0.50) → uniFLOW Server (10.10.0.20)
+1. Office Printer → Aruba CX 6100 · Cat 6
+2. Aruba CX 6100 → Check Point 6200 · Cat 6A
+3. Check Point 6200 → Meraki MX85 · IPsec VPN
+   Potential blocker · Check Point 6200 local selector 10.20.0.0/27 excludes 10.20.0.50
+   Review · IPsec mode mismatch
+4. Meraki MX85 → Catalyst 9200L · Cat 6A
+5. Catalyst 9200L → uniFLOW Server · Cat 6
+
+Test the actual service in both directions. Compare routing, negotiated selectors, firewall logs and encrypt/decrypt counter changes at each peer.
+
+REVIEW
+[ERROR] Cable length exceeded
+Cat 6 from Catalyst 9200L to Meraki MR46 is 118 m, 18 m over the 100 m limit.
+Shorten the channel or move the access switch closer. For longer runs, use a fiber uplink to a local switch. Fiber alone cannot power a remote device.
+Fluke · Channel length — https://www.flukenetworks.com/blog/cabling-chronicles/going-distance
+Cisco · Multigigabit Ethernet — https://www.cisco.com/c/en/us/solutions/collateral/enterprise-networks/catalyst-multigigabit-switching/nb-06-transform-multigigabit-wp-cte-en.html
+Fluke · Testing Cat 6 at 10G — https://www.flukenetworks.com/knowledge-base/applicationstandards-articles-copper/10gbase-t-field-testing-requirements
+
+[WARNING] IPsec mode mismatch
+Meraki MX85 uses route-based VPN and Check Point 6200 uses policy-based VPN.
+A tunnel can establish while a narrower traffic selector excludes a host. Compare the negotiated IP ranges with the routes and VPN domains on both sides. Trace the exact host pair, then check translation, access rules and reply counters.
+Meraki · IPsec mode & firmware matrix — https://documentation.meraki.com/SASE_and_SD-WAN/MX/Design_and_Configure/Configuration_Guides/Site-to-site_VPN/IKEv1_and_IKEv2_for_IPsec_VPN_Peers_Compared
+Check Point · Domain and route VPNs — https://sc1.checkpoint.com/documents/R81.20/WebAdminGuides/EN/CP_R81.20_SitetoSiteVPN_AdminGuide/Content/Topics-VPNSG/Check-Point-VPN.htm
+
+[PASS] Catalyst 9200L · power budget
+30 W reserved of 370 W for 1 powered device.
+Cisco · Catalyst 9200L — https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/hardware/install/b-c9200-hig/product_overview.html
+
+[PASS] IKEv2 on both peers
+Meraki MX85 ↔ Check Point 6200
+
+[PASS] Selectors intersect
+Meraki MX85 ↔ Check Point 6200 · at least one shared range in each direction. Trace individual hosts to check coverage.
+
+[PASS] Cat 6A · 5 m / 100 m
+Meraki MX85 ↔ Catalyst 9200L · 1 Gbps
+
+[PASS] 1 Gbps · RJ45
+Meraki MX85 ↔ Catalyst 9200L · both profiles list this interface speed.
+
+[PASS] Cat 6A · 8 m / 100 m
+Check Point 6200 ↔ Aruba CX 6100 · 1 Gbps
+
+[PASS] 1 Gbps · RJ45
+Check Point 6200 ↔ Aruba CX 6100 · both profiles list this interface speed.
+
+[PASS] 1 Gbps · RJ45
+Catalyst 9200L ↔ Meraki MR46 · both profiles list this interface speed.
+
+[PASS] Cat 6 · 12 m / 100 m
+Catalyst 9200L ↔ uniFLOW Server · 1 Gbps
+
+[PASS] 1 Gbps · RJ45
+Catalyst 9200L ↔ uniFLOW Server · both profiles list this interface speed.
+
+[PASS] Cat 6 · 35 m / 100 m
+Aruba CX 6100 ↔ Office Printer · 1 Gbps
+
+[PASS] 1 Gbps · RJ45
+Aruba CX 6100 ↔ Office Printer · both profiles list this interface speed.
+
+[PASS] Cat 6 · 22 m / 100 m
+Aruba CX 6100 ↔ Workstation · 1 Gbps
+
+[PASS] 1 Gbps · RJ45
+Aruba CX 6100 ↔ Workstation · both profiles list this interface speed.
+
+Verify release notes, exact ports, traffic selectors, policy, translations, return routes and actual application traffic independently. No live packet tests were run.

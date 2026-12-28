@@ -1,0 +1,90 @@
+Wi-Fi Office
+Netform design review
+Compatibility rules 2026.12.27.1 · reviewed 2026-12-27 · review due 2027-01-03
+
+4 devices, 3 links, 1 site. Offline planning checks only.
+
+SITES
+Studio floor  10.40.0.0/24
+
+DEVICES
+Meraki MX85  |  Cisco Meraki  |  MX85  |  10.40.0.1  |  MX 19.1.4
+Catalyst 9200L  |  Cisco  |  C9200L-24P-4X  |  10.40.0.2  |  IOS XE 17.12
+AP West  |  Ubiquiti  |  UniFi U7 Pro Max  |  10.40.0.3  |  UniFi 7.1
+AP East  |  Cisco Meraki  |  CW9166  |  10.40.0.4  |  MR 31
+
+PLANNING DETAILS
+Studio floor · 36 × 20 m · 3 walls · 2 survey points
+  Point 1 · Outside estimated radii
+  Point 2 · Within a planning radius
+AP West · 5 GHz · channel 36 · 40 MHz · US · WPA2 · protected management frames no · VLAN 20 · 9 m planning radius · 20 clients of 30 planned · ceiling · surveyed no
+AP East · 5 GHz · channel 36 · 40 MHz · US · WPA2 · protected management frames no · VLAN 20 · 9 m planning radius · 20 clients of 30 planned · ceiling · surveyed no
+
+LINKS
+Meraki MX85 ↔ Catalyst 9200L · Cat 6 · 1 Gbps · 6 m
+  A · trunk · native 1 · allowed 1,20 · MACsec Off
+  B · trunk · native 1 · allowed 1,30 · MACsec Off
+Catalyst 9200L ↔ AP West · Cat 6 · 1 Gbps · 14 m
+  A · trunk · native 1 · allowed 1,20 · MACsec Off
+  B · trunk · native 1 · allowed 1,20 · MACsec Off
+Catalyst 9200L ↔ AP East · Cat 6 · 1 Gbps · 24 m
+  A · trunk · native 1 · allowed 1,20 · MACsec Off
+  B · trunk · native 1 · allowed 1,20 · MACsec Off
+
+REVIEW
+[WARNING] Asymmetric allowed VLANs
+Meraki MX85 ↔ Catalyst 9200L · Catalyst 9200L omits 20. Meraki MX85 omits 30.
+Compare required VLANs with each allow list. Permit only intended service VLANs on the full path.
+Cisco · Layer 2 interfaces — https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/7-x/interfaces/configuration/guide/b_Cisco_Nexus_9000_Series_NX-OS_Interfaces_Configuration_Guide_7x/configuring_layer_2_interfaces.pdf
+
+[WARNING] Site survey pending
+AP West · The installation still needs an on-site check.
+Verify mounting orientation, obstruction loss, signal-to-noise ratio, retries, capacity and roaming with representative clients.
+Cisco · Wireless design — https://www.cisco.com/c/en/us/support/docs/wireless/catalyst-9800-series-wireless-controllers/222000-design-guide-cx-wireless-for-large-pub.html
+Cisco · High density Wi-Fi — https://www.cisco.com/c/en/us/td/docs/wireless/controller/technotes/8-7/b_wireless_high_client_density_design_guide.html
+
+[WARNING] Site survey pending
+AP East · The installation still needs an on-site check.
+Verify mounting orientation, obstruction loss, signal-to-noise ratio, retries, capacity and roaming with representative clients.
+
+[WARNING] Potential channel overlap
+AP East · The planned cells of AP East and AP West share spectrum.
+Compare the entire channel blocks. Stagger channels, narrow the width or adjust placement after surveying airtime.
+Meraki · Channel planning — https://documentation.meraki.com/Wireless/Design_and_Configure/Architecture_and_Best_Practices/Channel_Planning_Best_Practices
+
+[WARNING] Survey points need attention
+1 outside all planned radii and 0 behind walls.
+Open Floor plan and inspect the marked points. Reposition radios or add capacity, then validate on site. A radius is not a signal prediction.
+
+[PASS] Catalyst 9200L · power budget
+60 W reserved of 370 W for 2 powered devices.
+Cisco · Catalyst 9200L — https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/hardware/install/b-c9200-hig/product_overview.html
+
+[PASS] Cat 6 · 6 m / 100 m
+Meraki MX85 ↔ Catalyst 9200L · 1 Gbps
+Fluke · Channel length — https://www.flukenetworks.com/blog/cabling-chronicles/going-distance
+Cisco · Multigigabit Ethernet — https://www.cisco.com/c/en/us/solutions/collateral/enterprise-networks/catalyst-multigigabit-switching/nb-06-transform-multigigabit-wp-cte-en.html
+Fluke · Testing Cat 6 at 10G — https://www.flukenetworks.com/knowledge-base/applicationstandards-articles-copper/10gbase-t-field-testing-requirements
+
+[PASS] 1 Gbps · RJ45
+Meraki MX85 ↔ Catalyst 9200L · both profiles list this interface speed.
+
+[PASS] Cat 6 · 14 m / 100 m
+Catalyst 9200L ↔ AP West · 1 Gbps
+
+[PASS] 1 Gbps · RJ45
+Catalyst 9200L ↔ AP West · both profiles list this interface speed.
+
+[PASS] Cat 6 · 24 m / 100 m
+Catalyst 9200L ↔ AP East · 1 Gbps
+
+[PASS] 1 Gbps · RJ45
+Catalyst 9200L ↔ AP East · both profiles list this interface speed.
+
+[PASS] Trunk lists agree
+Catalyst 9200L ↔ AP West · Both sides list the same VLANs and native ID.
+
+[PASS] Trunk lists agree
+Catalyst 9200L ↔ AP East · Both sides list the same VLANs and native ID.
+
+Verify release notes, exact ports, traffic selectors, policy, translations, return routes and actual application traffic independently. No live packet tests were run.

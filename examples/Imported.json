@@ -1,0 +1,365 @@
+{
+  "format": "netform-1",
+  "name": "Branch uplinks",
+  "nodes": [
+    {
+      "id": "cfg1",
+      "x": 166,
+      "y": 103,
+      "plan": {},
+      "source": {
+        "format": "Arista EOS",
+        "index": 1,
+        "model": "7050SX3-48YC8",
+        "release": "4.32.2F",
+        "asn": "64512",
+        "interfaces": [
+          {
+            "name": "Loopback0",
+            "line": 3,
+            "address": "10.255.0.1/32",
+            "mode": "routed",
+            "vid": "",
+            "allowed": "",
+            "down": false,
+            "speed": "",
+            "mtu": "",
+            "isolated": false
+          },
+          {
+            "name": "Ethernet1",
+            "line": 6,
+            "address": "10.1.0.0/31",
+            "mode": "routed",
+            "vid": "",
+            "allowed": "",
+            "down": false,
+            "speed": "",
+            "mtu": "9000",
+            "isolated": false
+          },
+          {
+            "name": "Ethernet3",
+            "line": 12,
+            "address": "",
+            "mode": "trunk",
+            "vid": "10",
+            "allowed": "10,20,30",
+            "down": false,
+            "speed": "",
+            "mtu": "",
+            "isolated": false
+          }
+        ],
+        "peers": [
+          {
+            "ip": "10.1.0.1",
+            "asn": "64513",
+            "line": 19,
+            "client": false
+          }
+        ]
+      },
+      "type": "arista",
+      "name": "core-west",
+      "ip": "10.255.0.1",
+      "version": "4.32",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "cfg2",
+      "x": 498,
+      "y": 103,
+      "plan": {},
+      "source": {
+        "format": "Junos",
+        "index": 2,
+        "model": "MX204",
+        "release": "23.4R1.9",
+        "asn": "64512",
+        "interfaces": [
+          {
+            "name": "lo0.0",
+            "line": 5,
+            "address": "10.255.0.2/32",
+            "mode": "routed",
+            "vid": "",
+            "allowed": "",
+            "down": false,
+            "speed": "",
+            "mtu": "",
+            "isolated": false
+          },
+          {
+            "name": "xe-0/1/0",
+            "line": 6,
+            "address": "10.1.0.1/31",
+            "mode": "routed",
+            "vid": "",
+            "allowed": "",
+            "down": false,
+            "speed": "",
+            "mtu": "1500",
+            "isolated": false
+          }
+        ],
+        "peers": [
+          {
+            "ip": "10.1.0.0",
+            "asn": "64512",
+            "line": 10,
+            "client": false
+          }
+        ]
+      },
+      "type": "mx204",
+      "name": "edge-north",
+      "ip": "10.255.0.2",
+      "version": "23.4",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "cfg3",
+      "x": 166,
+      "y": 313,
+      "plan": {},
+      "source": {
+        "format": "Cisco IOS XE",
+        "index": 3,
+        "model": "c9200l-24p-4x",
+        "release": "17.12",
+        "asn": "",
+        "interfaces": [
+          {
+            "name": "Vlan10",
+            "line": 4,
+            "address": "10.20.10.2/24",
+            "mode": "routed",
+            "vid": "",
+            "allowed": "",
+            "down": false,
+            "speed": "",
+            "mtu": "",
+            "isolated": false
+          },
+          {
+            "name": "TenGigabitEthernet1/1/1",
+            "line": 7,
+            "address": "",
+            "mode": "trunk",
+            "vid": "99",
+            "allowed": "10,30",
+            "down": false,
+            "speed": "",
+            "mtu": "",
+            "isolated": false
+          },
+          {
+            "name": "GigabitEthernet1/0/12",
+            "line": 13,
+            "address": "",
+            "mode": "trunk",
+            "vid": "10",
+            "allowed": "10,20",
+            "down": false,
+            "speed": "",
+            "mtu": "",
+            "isolated": false
+          }
+        ],
+        "peers": []
+      },
+      "type": "cat",
+      "name": "access-east",
+      "ip": "10.20.10.2",
+      "version": "17.12",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "cfg4",
+      "x": 498,
+      "y": 313,
+      "plan": {},
+      "source": {
+        "format": "Meraki JSON",
+        "index": 4,
+        "model": "MS120-24P",
+        "release": "16.9",
+        "asn": "",
+        "interfaces": [
+          {
+            "name": "1",
+            "line": 0,
+            "address": "",
+            "mode": "trunk",
+            "vid": "10",
+            "allowed": "10,20",
+            "down": false,
+            "speed": "",
+            "mtu": "",
+            "isolated": false
+          }
+        ],
+        "peers": []
+      },
+      "type": "ms",
+      "name": "access-south",
+      "ip": "10.20.10.3",
+      "version": "16.9",
+      "target": "",
+      "external": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "wire0",
+      "ports": [
+        {
+          "name": "Ethernet3",
+          "mode": "trunk",
+          "vid": "10",
+          "allowed": "10,20,30",
+          "down": false,
+          "speed": "",
+          "mtu": "",
+          "address": "",
+          "mac": "Unknown"
+        },
+        {
+          "name": "TenGigabitEthernet1/1/1",
+          "mode": "trunk",
+          "vid": "99",
+          "allowed": "10,30",
+          "down": false,
+          "speed": "",
+          "mtu": "",
+          "address": "",
+          "mac": "Unknown"
+        }
+      ],
+      "source": {
+        "method": "lldp",
+        "lines": [
+          23,
+          20
+        ],
+        "confirmed": false,
+        "reciprocal": true
+      },
+      "a": "cfg1",
+      "b": "cfg3",
+      "key": "unknown",
+      "length": 0,
+      "rate": 0
+    },
+    {
+      "id": "wire1",
+      "ports": [
+        {
+          "name": "GigabitEthernet1/0/12",
+          "mode": "trunk",
+          "vid": "10",
+          "allowed": "10,20",
+          "down": false,
+          "speed": "",
+          "mtu": "",
+          "address": "",
+          "mac": "Unknown"
+        },
+        {
+          "name": "1",
+          "mode": "trunk",
+          "vid": "10",
+          "allowed": "10,20",
+          "down": false,
+          "speed": "",
+          "mtu": "",
+          "address": "",
+          "mac": "Unknown"
+        }
+      ],
+      "source": {
+        "method": "lldp",
+        "lines": [
+          13,
+          0
+        ],
+        "confirmed": false,
+        "reciprocal": false
+      },
+      "a": "cfg3",
+      "b": "cfg4",
+      "key": "unknown",
+      "length": 0,
+      "rate": 0
+    },
+    {
+      "id": "wire2",
+      "ports": [
+        {
+          "name": "Ethernet1",
+          "mode": "routed",
+          "vid": "",
+          "allowed": "",
+          "down": false,
+          "speed": "",
+          "mtu": "9000",
+          "address": "10.1.0.0/31",
+          "mac": "Unknown"
+        },
+        {
+          "name": "xe-0/1/0",
+          "mode": "routed",
+          "vid": "",
+          "allowed": "",
+          "down": false,
+          "speed": "",
+          "mtu": "1500",
+          "address": "10.1.0.1/31",
+          "mac": "Unknown"
+        }
+      ],
+      "source": {
+        "method": "both",
+        "lines": [
+          7,
+          6
+        ],
+        "confirmed": false,
+        "reciprocal": true
+      },
+      "a": "cfg1",
+      "b": "cfg2",
+      "key": "unknown",
+      "length": 0,
+      "rate": 0
+    },
+    {
+      "id": "wire3",
+      "plan": {
+        "bgp": "peer",
+        "remoteA": "64513",
+        "remoteB": "64512"
+      },
+      "source": {
+        "method": "bgp",
+        "lines": [
+          19,
+          10
+        ],
+        "confirmed": false,
+        "reciprocal": true
+      },
+      "a": "cfg1",
+      "b": "cfg2",
+      "key": "ibgp",
+      "length": 0,
+      "rate": 0
+    }
+  ],
+  "sites": [],
+  "notes": []
+}

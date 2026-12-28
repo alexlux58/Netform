@@ -1,0 +1,207 @@
+{
+  "format": "netform-1",
+  "name": "Wi-Fi Office",
+  "nodes": [
+    {
+      "id": "gw",
+      "x": 290,
+      "y": 100,
+      "type": "mx85",
+      "name": "Meraki MX85",
+      "ip": "10.40.0.1",
+      "version": "19.1.4",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "closet",
+      "x": 290,
+      "y": 260,
+      "type": "cat",
+      "name": "Catalyst 9200L",
+      "ip": "10.40.0.2",
+      "version": "17.12",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "west",
+      "x": 135,
+      "y": 440,
+      "plan": {
+        "radio": true,
+        "region": "US",
+        "channel": "36",
+        "width": "40",
+        "ssidVlan": "20",
+        "radius": "9",
+        "survey": false
+      },
+      "type": "u7",
+      "name": "AP West",
+      "ip": "10.40.0.3",
+      "version": "7.1",
+      "target": "",
+      "external": false
+    },
+    {
+      "id": "east",
+      "x": 445,
+      "y": 440,
+      "plan": {
+        "radio": true,
+        "region": "US",
+        "channel": "36",
+        "width": "40",
+        "ssidVlan": "20",
+        "radius": "9",
+        "survey": false
+      },
+      "type": "cw",
+      "name": "AP East",
+      "ip": "10.40.0.4",
+      "version": "31",
+      "target": "",
+      "external": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "gw-closet",
+      "ports": [
+        {
+          "mode": "trunk",
+          "allowed": "1,20"
+        },
+        {
+          "mode": "trunk",
+          "allowed": "1,30"
+        }
+      ],
+      "a": "gw",
+      "b": "closet",
+      "key": "cat6",
+      "length": 6,
+      "rate": 1
+    },
+    {
+      "id": "closet-west",
+      "ports": [
+        {
+          "mode": "trunk",
+          "allowed": "1,20"
+        },
+        {
+          "mode": "trunk",
+          "allowed": "1,20"
+        }
+      ],
+      "a": "closet",
+      "b": "west",
+      "key": "cat6",
+      "length": 14,
+      "rate": 1
+    },
+    {
+      "id": "closet-east",
+      "ports": [
+        {
+          "mode": "trunk",
+          "allowed": "1,20"
+        },
+        {
+          "mode": "trunk",
+          "allowed": "1,20"
+        }
+      ],
+      "a": "closet",
+      "b": "east",
+      "key": "cat6",
+      "length": 24,
+      "rate": 1
+    }
+  ],
+  "sites": [
+    {
+      "id": "studio",
+      "x": 0,
+      "y": 0,
+      "floor": {
+        "width": 36,
+        "depth": 20,
+        "image": "",
+        "pins": [
+          {
+            "x": 0.12,
+            "y": 0.13,
+            "id": "gw"
+          },
+          {
+            "x": 0.14,
+            "y": 0.27,
+            "id": "closet"
+          },
+          {
+            "x": 0.62,
+            "y": 0.5,
+            "id": "east"
+          },
+          {
+            "x": 0.27,
+            "y": 0.52,
+            "id": "west"
+          }
+        ],
+        "walls": [
+          {
+            "a": {
+              "x": 0.5,
+              "y": 0
+            },
+            "b": {
+              "x": 0.5,
+              "y": 0.4
+            }
+          },
+          {
+            "a": {
+              "x": 0.5,
+              "y": 0.63
+            },
+            "b": {
+              "x": 0.5,
+              "y": 1
+            }
+          },
+          {
+            "a": {
+              "x": 0.72,
+              "y": 0.34
+            },
+            "b": {
+              "x": 1,
+              "y": 0.34
+            }
+          }
+        ],
+        "samples": [
+          {
+            "x": 0.91,
+            "y": 0.18
+          },
+          {
+            "x": 0.36,
+            "y": 0.64
+          }
+        ],
+        "paths": []
+      },
+      "name": "Studio floor",
+      "cidr": "10.40.0.0/24",
+      "color": 2,
+      "w": 580,
+      "h": 545
+    }
+  ],
+  "notes": []
+}

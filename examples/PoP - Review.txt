@@ -1,0 +1,120 @@
+ISP PoP
+Netform design review
+Compatibility rules 2026.12.27.1 · reviewed 2026-12-27 · review due 2027-01-03
+
+8 devices, 8 links, 1 site. Offline planning checks only.
+
+SITES
+Metro PoP  10.70.0.0/24
+
+DEVICES
+Transit A  |  Generic  |  IP transit
+LTE carrier  |  Generic  |  Mobile carrier
+Transit B  |  Generic  |  IP transit
+MX204 West  |  Juniper  |  MX204  |  10.70.0.1  |  Junos 23.4
+Opengear OM1208-L  |  Opengear  |  OM1208-L  |  10.70.0.8  |  Opengear 25.11.3
+MX204 East  |  Juniper  |  MX204  |  10.70.0.2  |  Junos 23.4
+Arista West  |  Arista  |  7050SX3-48YC8  |  10.70.0.3  |  EOS 4.32
+Arista East  |  Arista  |  7050SX3-48YC8  |  10.70.0.4  |  EOS 4.32
+
+PLANNING DETAILS
+Metro PoP · AS 64512 · iBGP reachability
+MX204 West · Routing role edge · Power Feed A · Independent management required
+MX204 West recovery · Dedicated path drawn · MX204 West → Opengear OM1208-L → LTE carrier
+Opengear OM1208-L · Power UPS
+Opengear OM1208-L recovery · Dedicated path drawn · Opengear OM1208-L → LTE carrier
+MX204 East · Routing role edge · Power Feed B · Independent management required
+MX204 East recovery · Dedicated path drawn · MX204 East → Opengear OM1208-L → LTE carrier
+Arista West · Routing role core · Power Feed A
+Arista West · HA group Gateway · VRRP 12 on VLAN 120 · virtual IP 10.70.0.254 · priority 120 · tracking yes
+Arista East · Routing role core · Power Feed A
+Arista East · HA group Gateway · VRRP 12 on VLAN 120 · virtual IP 10.70.0.254 · priority 100 · tracking yes
+
+LINKS
+Transit A ↔ MX204 West · OS2 · 100G · 100 Gbps · 800 m
+  eBGP · Transit 1 · policy yes · prefix limits yes
+MX204 West ↔ Arista West · OM4 · 10 Gbps · 15 m
+  iBGP · ordinary peers
+Opengear OM1208-L ↔ MX204 West · Serial console
+  Console port 1
+Transit B ↔ MX204 East · OS2 · 100G · 100 Gbps · 800 m
+  eBGP · Transit 2 · policy yes · prefix limits yes
+MX204 East ↔ Arista East · OM4 · 10 Gbps · 15 m
+  iBGP · ordinary peers
+Opengear OM1208-L ↔ MX204 East · Serial console
+  Console port 2
+Opengear OM1208-L ↔ LTE carrier · Cellular
+  LTE · Mobile A · private path yes · recovery tested yes
+Arista West ↔ Arista East · OM4 · 10 Gbps · 30 m
+  iBGP · ordinary peers
+  A · Ethernet1 · trunk · native 1 · allowed 1,120 · MACsec GCM-AES-128 · verified no
+  B · Ethernet1 · trunk · native 1 · allowed 1,120 · MACsec GCM-AES-128 · verified no
+
+REVIEW
+[WARNING] Confirm port support
+Arista West ↔ Arista East · GCM-AES-128 is selected but port support is unconfirmed.
+Check exact line card, speed, OS, license and MACsec support on both ports. Verify MKA, MTU and fail-closed behavior before cutover.
+Cisco · MACsec and MKA — https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/macsec/configuration/xe-16-10/macsec-xe-16-10-book.pdf
+
+[WARNING] Shared recovery dependency
+Opengear OM1208-L is the only modeled recovery path for MX204 West, MX204 East.
+Try losing this console server in Failure drill. Consider a second independent management route with separate power and backhaul.
+Opengear · OM1200 models — https://resources.opengear.com/om/datasheets/om1200/
+Opengear · OM1200 firmware — https://ftp.opengear.com/download/opengear_appliances/OM/OM1200/current/OM12xx-Release-Notes.pdf
+
+[WARNING] Shared power domain
+Gateway · All members depend on Feed A.
+Separate failure domains and simulate losing Feed A in Failure drill.
+RFC 9568 · VRRPv3 — https://www.rfc-editor.org/rfc/rfc9568.html
+
+[WARNING] iBGP propagation gap
+Metro PoP · MX204 West cannot advertise through the drawn peer relationships to MX204 East, Arista East.
+Ordinary iBGP peers do not re-advertise iBGP-learned routes to other internal peers. Verify sessions first. Complete the mesh or configure reflector-client relationships, then check next-hop reachability and policy.
+RFC 4456 · iBGP route reflection — https://www.rfc-editor.org/rfc/rfc4456.html
+
+[PASS] OS2 · 100G · 800 m / 10000 m
+Transit A ↔ MX204 West · 100 Gbps
+Cisco · 100G optics — https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/datasheet-c78-736282.html
+
+[PASS] 100 Gbps · 100GBASE-LR4
+Transit A ↔ MX204 West · both profiles list this interface speed.
+
+[PASS] OM4 · 15 m / 400 m
+MX204 West ↔ Arista West · 10 Gbps
+Cisco · 10G optical reach — https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html
+
+[PASS] 10 Gbps · 10GBASE-SR
+MX204 West ↔ Arista West · both profiles list this interface speed.
+
+[PASS] OS2 · 100G · 800 m / 10000 m
+Transit B ↔ MX204 East · 100 Gbps
+
+[PASS] 100 Gbps · 100GBASE-LR4
+Transit B ↔ MX204 East · both profiles list this interface speed.
+
+[PASS] OM4 · 15 m / 400 m
+MX204 East ↔ Arista East · 10 Gbps
+
+[PASS] 10 Gbps · 10GBASE-SR
+MX204 East ↔ Arista East · both profiles list this interface speed.
+
+[PASS] OM4 · 30 m / 400 m
+Arista West ↔ Arista East · 10 Gbps
+
+[PASS] 10 Gbps · 10GBASE-SR
+Arista West ↔ Arista East · both profiles list this interface speed.
+
+[PASS] Trunk lists agree
+Arista West ↔ Arista East · Both sides list the same VLANs and native ID.
+Cisco · Layer 2 interfaces — https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/sw/7-x/interfaces/configuration/guide/b_Cisco_Nexus_9000_Series_NX-OS_Interfaces_Configuration_Guide_7x/configuring_layer_2_interfaces.pdf
+
+[PASS] Recovery path drawn
+MX204 West → Opengear OM1208-L → LTE carrier
+
+[PASS] Recovery path drawn
+Opengear OM1208-L → LTE carrier
+
+[PASS] Recovery path drawn
+MX204 East → Opengear OM1208-L → LTE carrier
+
+Verify release notes, exact ports, traffic selectors, policy, translations, return routes and actual application traffic independently. No live packet tests were run.

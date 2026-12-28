@@ -1,0 +1,10 @@
+# Model: MX204
+set version 23.4R1.9
+set system host-name edge-north
+set routing-options autonomous-system 64512
+set interfaces lo0 unit 0 family inet address 10.255.0.2/32
+set interfaces xe-0/1/0 description "to core-west Ethernet1"
+set interfaces xe-0/1/0 mtu 1500
+set interfaces xe-0/1/0 unit 0 family inet address 10.1.0.1/31
+set protocols bgp group CORE type internal
+set protocols bgp group CORE neighbor 10.1.0.0

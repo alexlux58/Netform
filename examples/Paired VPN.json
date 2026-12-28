@@ -1,0 +1,82 @@
+{
+  "devices": [
+    {
+      "name": "HQ-MX85",
+      "model": "MX85",
+      "firmware": "wired-19.1.4",
+      "lanIp": "10.10.0.1",
+      "interfaces": [
+        {
+          "name": "LAN3",
+          "address": "10.10.0.1/24"
+        }
+      ],
+      "neighbors": [
+        {
+          "localPort": "LAN3",
+          "device": "uniFLOW",
+          "remotePort": "eth0"
+        }
+      ],
+      "vpn": [
+        {
+          "peer": "Branch-GW",
+          "mode": "dynamic",
+          "ike": "IKEv2",
+          "route": true,
+          "local": "0.0.0.0/0",
+          "remote": "0.0.0.0/0"
+        }
+      ]
+    },
+    {
+      "name": "Branch-GW",
+      "model": "Quantum6200",
+      "version": "R81.20",
+      "managementIp": "10.20.0.1",
+      "interfaces": [
+        {
+          "name": "eth1",
+          "address": "10.20.0.1/24"
+        }
+      ],
+      "neighbors": [
+        {
+          "localPort": "eth1",
+          "device": "Printer",
+          "remotePort": "eth0"
+        }
+      ],
+      "vpn": [
+        {
+          "peer": "HQ-MX85",
+          "mode": "policy",
+          "ike": "IKEv2",
+          "route": true,
+          "local": "10.20.0.0/27",
+          "remote": "10.10.0.0/24"
+        }
+      ]
+    },
+    {
+      "name": "uniFLOW",
+      "profile": "print",
+      "interfaces": [
+        {
+          "name": "eth0",
+          "address": "10.10.0.20/24"
+        }
+      ]
+    },
+    {
+      "name": "Printer",
+      "profile": "printer",
+      "interfaces": [
+        {
+          "name": "eth0",
+          "address": "10.20.0.50/24"
+        }
+      ]
+    }
+  ]
+}

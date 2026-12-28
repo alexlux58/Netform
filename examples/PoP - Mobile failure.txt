@@ -1,0 +1,31 @@
+ISP PoP
+Simulated loss · Carrier · Mobile A
+Drawn paths and power labels only. Confirm actual routing, failover and service in both directions. No production test was run.
+
+Out-of-band recovery
+MX204 West
+No independent path drawn
+
+Opengear OM1208-L
+No independent path drawn
+
+MX204 East
+No independent path drawn
+
+High availability
+Metro PoP / Gateway
+2 of 2 powered
+
+Arista West · Arista East
+
+Highest configured priority · Arista West. Check ties, VLAN continuity and tracking.
+
+Metro PoP · 2 upstream links
+From MX204 West
+Unreached · MX204 East, Arista East
+From MX204 East
+Unreached · MX204 West, Arista West
+From Arista West
+Unreached · MX204 East
+From Arista East
+Unreached · MX204 West

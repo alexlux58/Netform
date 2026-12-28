@@ -1,0 +1,27 @@
+{
+  "device": {
+    "name": "access-south",
+    "model": "MS120-24P",
+    "lanIp": "10.20.10.3",
+    "firmware": "switch-16.9"
+  },
+  "switchPorts": [
+    {
+      "portId": "1",
+      "enabled": true,
+      "type": "trunk",
+      "vlan": 10,
+      "allowedVlans": "10,20"
+    }
+  ],
+  "lldpCdp": {
+    "ports": {
+      "1": {
+        "lldp": {
+          "systemName": "access-east",
+          "portId": "Gi1/0/12"
+        }
+      }
+    }
+  }
+}
